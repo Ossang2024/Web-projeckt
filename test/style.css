@@ -1,0 +1,180 @@
+@import url('https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,100..900;1,100..900&family=Asap:ital,wght@0,100..900;1,100..900&family=Bebas+Neue&family=Cormorant+Garamond:wght@336&family=DM+Sans:ital,opsz@0,9..40;1,9..40&family=DM+Serif+Display:ital@0;1&family=Dancing+Script:wght@400..700&family=Estonia&family=Faculty+Glyphic&family=Gothic+A1&family=Great+Vibes&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Jost:ital,wght@0,100..900;1,100..900&family=League+Spartan:wght@100..900&family=Libertinus+Serif+Display&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Open+Sans:ital,wght@0,300..800;1,300..800&family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Playwrite+HR+Lijeva:wght@100..400&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Roboto:ital,wght@0,100..900;1,100..900&family=Sigmar&family=Source+Serif+4:ital,opsz,wght@0,8..60,200..900;1,8..60,200..900&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', Arial, Helvetica, sans-serif;
+    scroll-behavior: smooth;
+}
+
+
+header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 50px;
+}
+
+header a {
+    text-decoration: none;
+    color: #212121;
+}
+
+header .logo a {
+    font-size: 30px;
+    font-weight: 600;
+    text-transform: uppercase;
+    position: relative;
+}
+
+header .logo a::after {
+    content: "";
+    background-color: red; 
+    width: 0%;
+    height: 3px;
+    bottom: -5px;
+    position: absolute;
+    transition: all ease-in-out 0.3s ;
+    left: 0;
+}
+
+header .logo a:hover::after {
+    width: 100%;
+}
+
+/* header .logo a:hover:before {
+    content: "Début du logo "; 
+    background-color: blue;
+} */
+
+
+header .navbar .menu {
+    list-style: none;
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+}
+
+header .navbar .dropdown-item {
+    position: relative;
+}
+
+header .navbar .dropdown {
+    list-style: none;
+    display: flex;
+    justify-content: center;
+    flex-direction: column;
+    background-color: rgb(27, 44, 41);
+    position: absolute;
+    top: 30px;
+    left: 0px;
+    max-width: 250px;
+    z-index: 200;
+    transform: translateY(-10px);
+    visibility: hidden;
+    opacity: 0;
+    transition: all ease-in-out 0.3s;
+}
+
+header .navbar .dropdown-item:hover .dropdown {
+    visibility: visible;
+    opacity: 1;
+    transform: translateY(0px);
+}
+
+
+header .navbar .dropdown a{
+    padding: 10px 20px;
+    font-weight: 500;
+    text-transform: capitalize;
+    display: flex;
+    color: white;
+    border-top: 1px solid white;
+}
+
+header .navbar .dropdown a:hover{
+    color: white;
+    background-color: rgb(87, 129, 172);
+}
+
+
+
+header .navbar .menu a {
+    font-weight: 500;
+    text-transform: capitalize;
+    position: relative;
+}
+
+header .menu .a::after {
+    content: "";
+    background-color: red; 
+    width: 0%;
+    height: 3px;
+    bottom: -5px;
+    position: absolute;
+    transition: all ease-in-out 0.3s ;
+    left: 0;
+}
+
+header .menu .a:hover::after {
+    width: 100%;
+}
+
+
+
+
+
+.container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 30px;
+    padding: 50px;
+}
+
+.content {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 20px;
+    text-align: center;
+    background-color: rgb(84, 108, 104);
+    max-width: 500px;
+    padding: 50px;
+    border-radius: 10px;
+    box-shadow: 5px 0px 20px rgba(0, 0, 0, 0.54);
+    position: relative;
+}
+
+.content h1 {
+    font-size: 40px;
+    color: white;
+    font-weight: 600;
+    background-color: transparent;
+}
+
+.content p {
+    font-size: 20px;
+    color: white;
+    font-weight: 500;
+    background-color: transparent;
+}
+
+.content button {
+    background-color: red;
+    color: white;
+    font-size: 20px;
+    font-weight: 900;
+    padding: 3px 10px;
+    border: none;
+    cursor: pointer;
+    transition: all ease-in-out 0.3s;
+    border-radius: 5px;
+    box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.321);
+    position: absolute;
+    top: 20px;
+    right: 20px;
+}
+ 

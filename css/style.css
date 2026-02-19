@@ -1,0 +1,806 @@
+@import url('https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,100..900;1,100..900&family=Asap:ital,wght@0,100..900;1,100..900&family=Bebas+Neue&family=Cormorant+Garamond:wght@336&family=DM+Sans:ital,opsz@0,9..40;1,9..40&family=DM+Serif+Display:ital@0;1&family=Dancing+Script:wght@400..700&family=Estonia&family=Faculty+Glyphic&family=Gothic+A1&family=Great+Vibes&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Jost:ital,wght@0,100..900;1,100..900&family=League+Spartan:wght@100..900&family=Libertinus+Serif+Display&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Open+Sans:ital,wght@0,300..800;1,300..800&family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Playwrite+HR+Lijeva:wght@100..400&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Roboto:ital,wght@0,100..900;1,100..900&family=Sigmar&family=Source+Serif+4:ital,opsz,wght@0,8..60,200..900;1,8..60,200..900&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', Arial, Helvetica, sans-serif;
+    scroll-behavior: smooth;
+}
+
+.section1 header {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 5px 50px;
+}
+
+.section1 header .logo a{
+    font-size: 30px;
+    font-weight: 800;
+    text-transform: capitalize;
+    letter-spacing: 2px;
+    font-family: 'Archivo', sans-serif;
+    color: #212121;
+    text-decoration: none;
+    z-index: 3;
+    position: relative;
+}
+
+.logo a::after{
+    content: "";
+    display: block;
+    position: absolute;
+    left: 0;
+    bottom: -5px;
+    width: 0%;
+    height: 3px;
+    background: #00d4ff;
+    transition: all .3s ease;
+    margin: 10px 0px;
+}
+
+.logo a::before{
+    content: "";
+    display: block;
+    position: absolute;
+    top: -5px;
+    right: 0;
+    width: 0%;
+    height: 3px;
+    background: #00d4ff;
+    transition: all .3s ease;
+    margin: 10px 0px;
+}
+
+.logo a:hover::after {
+    width: 50%;
+}
+
+.logo a:hover::before {
+    width: 50%;
+}
+
+
+
+.section1 header .logo a span {
+    color: #00897b;
+    font-weight: 900;
+}
+
+.section1 header .navlist ul {
+    list-style: none;
+    display: flex;
+    gap: 20px; 
+}
+
+.section1 header .navlist ul li a {
+    text-decoration: none;
+    font-size: 18px;
+    font-weight: 500;
+    color: #212121;
+    text-transform: capitalize;
+    transition: 0.3s ease-in-out;
+}
+
+.section1 header .navlist ul li a:hover {
+    color: #00897b;
+}
+
+
+.section1 .hero div {
+    margin-top: 120px;
+}
+
+.section1 .hero div a {
+    color: white;
+    text-decoration: none;
+    text-align: center;
+    font-size: 30px;
+}
+
+
+
+
+
+
+
+
+
+
+/* DÉBUT DE LA SECTION HERO */
+.section1 .hero {
+    min-height: 100vh;
+    width: 100%;
+    background-image: url(../images/header-bg.png);
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding-top: 100px;
+}
+
+.section1 .hero h1 {
+    font-size: 60px;
+    text-align: center;
+    margin-bottom: 20px;
+    font-weight: 500;
+    line-height: 1.2;
+    letter-spacing: 4px;
+}
+
+
+.section1 .hero p {
+    font-size: 20px;
+    text-align: center;
+    margin-bottom: 100px;
+    line-height: 1.5;
+    font-weight: 400;
+    letter-spacing: 3px;
+}
+
+.section1 .hero ul {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 50px;
+    list-style: none;
+}
+
+.section1 .hero ul a {
+    text-decoration: none;
+    color: white;
+    border: 3px solid white;
+    border-radius: 00px;
+    padding: 10px 20px;
+    font-size: 25px;
+    font-weight: 600;
+    transition: ease-in-out 0.2s;
+}
+
+.section1 .hero ul a:hover {
+    backdrop-filter: blur(5px);
+    background-color: #00897b;
+    border: 3px solid #00897b;
+}
+
+/* menu responsive */
+#btn-menu {
+    display: none;
+    background: none;
+    border: none;
+    font-size: 28px;
+    cursor: pointer;
+    color: #212121;
+    transition: ease-in-out 0.2s;
+    z-index: 2;
+    position: relative;
+}
+
+#btn-menu:hover {
+    color: #00897b;
+}
+
+#menu {
+    position: fixed;
+    top: 0px;
+    width: 100%;
+    height: 100vh;
+    backdrop-filter: blur(7px);
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    display: none;
+}
+
+#menu ul {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    list-style: none;
+    gap: 30px;
+}
+
+#menu ul a {
+    color: white;
+    text-decoration: none;
+    transition: ease-in-out 0.2s;
+    font-weight: 600;
+}
+
+#menu ul a:hover {
+    color: #00897b;
+}
+
+#menu.visible {
+    display: flex;
+}
+
+
+.scroll-behevior {
+    height: 100vh;
+    overflow: hidden;
+}
+
+
+.hidden {
+    display: none;
+    transform: scale(1.1);
+}
+
+
+
+
+
+
+
+
+
+
+/* début de la section 2 */ 
+.section2 {
+    min-height: 100vh;
+    width: 100%;
+    padding: 100px 50px;
+    background-color: rgb(255,255,255);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    color: #212121;
+    text-align: center;
+}
+
+.section2 h1 {
+    font-weight: 600;
+}
+
+.section2 .text {
+    max-width: 700px;
+    margin: 30px 0px 100px 0px;
+}
+
+
+.section2 .cards {
+    display: flex;
+    justify-content: center;
+    gap: 60px;
+    /* flex-wrap: wrap; */
+}
+
+
+.section2 .cards .card {
+    max-width: 300px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 25px;
+}
+
+.section2 .cards .card h2 {
+    font-weight: 500;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+.section5 {
+    min-height: 100vh;
+    background-color: rgb(240,241,241);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    color: #212121;
+    text-align: center;
+    padding: 100px;
+    gap: 50px;
+}
+
+.section5 p{
+    max-width: 700px;
+}
+
+.section5 .text{
+    font-weight: 300;
+}
+
+.section5 .titre{
+    font-weight: 600;
+}
+
+.section5 .cards {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    margin-top: 60px;
+}
+
+
+.cards .card {
+    width: 270px;
+    /* transition: ease-in-out 5s; */
+    box-shadow: 0px 0px 10px rgba(0,0,0,0.1);
+}
+
+
+.cards .card-header {
+    padding: 20px 20px;
+    background-color: rgb(57,73,171);
+    color: white;
+    text-align: center;
+}
+
+
+.cards .card-header h2, .card-header h1 {
+    font-weight: 300;
+}
+
+.card-header h2 {
+    font-size: 20px;
+}
+
+.card-header h1 {
+    word-spacing: 0px;
+    font-size: 50px;
+}
+
+.card-header h1 .span1 {
+    font-size: 12px;
+}
+
+.cards .card-content {
+    padding: 50px 70px;
+    background-color: white;
+}
+
+.cards .card-content p {
+    font-size: 12px;
+    font-weight: 200;
+    padding: 20px 10px 10px 10px;
+    border-bottom: 0.1px solid gray;
+}
+
+.cards .card-content button {
+    width: 100%;
+    margin-top: 50px;
+    padding: 10px;
+    border: 2px solid black;
+    font-size: 15px;
+    font-weight: 500;
+    background-color: transparent;
+    text-transform: uppercase;
+    transition: ease-in-out 0.3s;
+}
+
+.cards .card-content button:hover {
+    background-color: #00897b;
+    color: white;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.carousel-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    flex-direction: column;
+    padding: 100px 50px;
+    color: #212121;
+    width: 100%;
+    overflow: hidden;
+}
+
+.carousel-container .text {
+    max-width: 700px;
+    margin: 50px 0px;
+    margin-bottom: 70px;
+}
+
+.carousel-container h1 {
+    font-weight: 600;
+}
+
+.carousel {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 0;
+    transition: transform 0.6s ease-in-out;
+    width: 100%;
+    will-change: transform;
+}
+
+.carousel .slide {
+    min-width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    padding: 0px 20px;
+}
+
+.carousel .slide .card img {
+    object-fit: contain;
+    max-width: 270px;
+}
+
+
+.carousel .slide .card {
+    flex: 0 0 calc((100% - 200px) / 3); /* 3 cartes par slide (ajuste automatiquement) */
+    max-width: 350px;
+    box-sizing: border-box;
+}
+
+.carousel .slide .card .lienss {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 30px;
+    margin-top: 30px;
+}
+
+.carousel .slide .card .lienss a {
+    color: #00897b;
+    font-size: 20px;
+    text-decoration: none;
+
+} 
+
+.carousel .slide .card .lienss a:hover {
+    color: #004d40;
+}
+
+
+.carousel-container .controls{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    margin-top: 70px;
+}
+
+.carousel-container .controls div {
+    height: 12px;
+    width: 12px;
+    border-radius: 100%;
+    background-color: #00897b;
+    cursor: pointer;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.section4 {
+    min-height: 100vh;
+    background-image: url(../images/contact-bg.png) ;
+    background-position: center;
+    background-size: cover;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 50px;
+}
+
+
+.section4 form {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    max-width: 800px;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.section4 form .profil {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+}
+
+.section4 form input {
+    padding: 15px 20px;
+    border-radius: 10px;
+    font-size: 14px;
+    width: 100%;
+    border: none;
+    display: block;
+}
+
+.section4 form input::placeholder{
+    font-weight: 500;
+}
+
+.section4 form input:active{
+    border: none;
+}
+
+
+.section4 form .text {
+    min-width: 100%;
+}
+
+.section4 form .text textarea {
+    height: 250px;
+    width: 100%;
+    border-radius: 10px;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+#imageContainer {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.5s ease, opacity 0.4s ease;
+    opacity: 0;
+}
+
+#imageContainer.show {
+    max-height: 500px; 
+    opacity: 1;
+}
+
+#imageContainer img {
+    width: 150px;
+    margin: 10px;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* Début du responsive */
+@media (max-width: 768px) {
+
+    .nav-menu {
+        display: none;
+    }
+
+    #btn-menu {
+        display: block;
+    }
+
+    .section1 header {
+        padding: 5px 20px;
+    }
+
+    .section1 header .logo a {
+        font-size: 24px;
+    }
+
+    .section1 header .navlist {
+        display: none;
+    }
+
+    .section1 .hero h1 {
+        font-size: 40px;
+        margin-bottom: 15px;
+        letter-spacing: 2px;
+    }
+
+    .section1 .hero p {
+        font-size: 16px;
+        margin-bottom: 50px;
+        letter-spacing: 2px;
+    }
+
+    .section1 .hero ul {
+        gap: 30px;
+    }
+
+    .section1 .hero ul a {
+        font-size: 20px;
+        padding: 8px 16px;
+    }
+
+    .section2 {
+        padding: 50px 20px;
+    }
+
+    .section2 .cards {
+        flex-wrap: wrap;
+    }
+
+    .section2 .text {
+        margin: 30px 0px 50px 0px;
+    }
+
+    .section5 .cards {
+        flex-wrap: wrap;
+    }
+
+
+    .carousel .slide {
+        gap: 10px;
+        padding: 0 10px;
+    }
+    .carousel .slide .card {
+        flex: 0 0 100%;
+        max-width: none;
+    }
+}
+
+
+/* 2 cartes par slide sur tablettes (<= 1024px) */
+@media (max-width: 1024px) {
+    .carousel .slide .card {
+        flex: 0 1 calc((100% - 60px) / 2); /* calcule 2 colonnes (ajuste le -60px selon gap) */
+        max-width: none;
+    }
+}
+
+/* mobile déjà présent : 1 carte (<= 768px) */
+@media (max-width: 768px) {
+    .carousel .slide .card {
+        flex: 0 0 100%;
+        max-width: none;
+    }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* Reset simple */
+.navbar {
+    background: #111;
+    padding: 15px 30px;
+    font-family: sans-serif;
+}
+
+.menu {
+    list-style: none;
+    display: flex;
+    gap: 40px;
+}
+
+.menu >  li {
+    position: relative;
+}
+
+.menu a {
+    color: #fff;
+    text-decoration: none;
+    font-size: 16px;
+    padding: 8px 0;
+    display: block;
+    transition: color .3s;
+}
+
+.menu a:hover {
+    color: #00d4ff;
+}
+
+/* Sous-menu */
+.dropdown {
+    list-style: none;
+    position: absolute;
+    top: 40px;
+    left: 0;
+    background: #222;
+    padding: 10px 0;
+    min-width: 180px;
+    border-radius: 6px;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(10px);
+    transition: all .25s ease;
+}
+
+.dropdown li a {
+    padding: 10px 20px;
+    font-size: 15px;
+}
+
+.dropdown li a:hover {
+    background: #00d4ff;
+    color: #000;
+}
+
+/* Affichage au survol */
+.has-dropdown:hover .dropdown {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
